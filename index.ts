@@ -2,7 +2,7 @@ import {stepCountIs, streamText} from "ai"
 
 import {google} from "@ai-sdk/google"
 import {SYSTEM_PROMPT} from "./prompts"
-import { getFileChangesInDirectoryTool } from "./tools"
+import { generateCommitMessageTool, getFileChangesInDirectoryTool, writeReviewToFileTool } from "./tools"
 
 const codeReviewAgent = async (prompt: string) => {
     const result = streamText({
@@ -10,7 +10,9 @@ const codeReviewAgent = async (prompt: string) => {
         prompt,
         system: SYSTEM_PROMPT,
         tools: {
-            getFileChangesInDirectoryTool: getFileChangesInDirectoryTool
+            getFileChangesInDirectoryTool: getFileChangesInDirectoryTool,
+            generateCommitMessageTool: generateCommitMessageTool,
+            writeReviewToFileTool: writeReviewToFileTool
         },
         stopWhen: stepCountIs(10)
     })
@@ -20,4 +22,9 @@ const codeReviewAgent = async (prompt: string) => {
     }
 }
 
-await codeReviewAgent("Review the code changes in the current directory '.', make your review and suggestions file by file")
+await codeReviewAgent(`
+    Review the code changes in the current directory '.'.
+    Make your review and suggestions file by file. 
+    At the end, generate a concise commit message summarizing the changes made.
+    Finally, write the review output on stdio to a markdown file and return the file path.`
+)
