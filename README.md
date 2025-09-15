@@ -1,4 +1,6 @@
-# my-agent
+# Code Reviewer
+
+## A Simple AI agent for assisting developers with code review
 
 To install dependencies:
 

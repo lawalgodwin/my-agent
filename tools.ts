@@ -67,7 +67,7 @@ export const writeReviewToFileTool = tool({
     description: `
     Write and format the review in markdown to be stored in a markdown file stored in ./reviews directory.
     The filename should be the hash of the review content and be created if not exist.
-    Run this tool only once at the end of the review.
+    Run this tool only once at the end of the review. If no file changes are detected, write "No changes detected."
     Return the file path of the created review file.
     `,
     inputSchema: z.object({
